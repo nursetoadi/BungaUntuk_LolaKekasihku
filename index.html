@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>For Someone Special in my heart, Lola ❤️</title>
+<title>Happy Birthday Rika 🎂</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
@@ -16,71 +16,45 @@
   <div class="vignette"></div>
 
   <header>
-    <p class="eyebrow">a little garden, made with love</p>
-    <h1>For Someone Special<br><span>in my heart, Lola</span> <em>❤️</em></h1>
-    <p class="subtitle">Some things are beautiful just because they remind us of you.</p>
+    <p class="eyebrow">a little celebration, made with love</p>
+    <h1>Happy Birthday<br><span>Rika</span> 🎂</h1>
+    <p class="subtitle">Semoga harimu selalu penuh warna, tawa, dan hal-hal manis.</p>
   </header>
 
-  <!-- FOTO — lebih ke bawah -->
-  <figure class="photo-frame" id="photoFrame" aria-label="Foto kenangan Lola" tabindex="0">
+  <!-- FOTO RIKA -->
+  <figure class="photo-frame" id="photoFrame" tabindex="0" aria-label="Foto Rika">
     <div class="frame-inner">
-      <img src="assets/foto-lola.jpg" alt="Lola dan seseorang yang spesial" loading="eager">
+      <img src="assets/rika.jpg" alt="Rika" loading="eager">
     </div>
-    <figcaption>our little moment ✨</figcaption>
+    <figcaption>the birthday girl ✨</figcaption>
   </figure>
 
-  <div class="trees" aria-hidden="true">
-    <svg class="tree tree-left" id="treeLeft" viewBox="0 0 420 620">
-      <path class="trunk" d="M10 640 Q70 500 95 380 Q120 260 190 150 Q230 95 280 40"/>
-      <path class="branch" d="M95 380 Q30 320 15 220 M125 300 Q200 285 260 200 M165 210 Q115 150 130 70 M200 130 Q270 120 330 50"/>
-      <g class="blooms">
-        <g transform="translate(15 220) rotate(-15) scale(.62)"><use href="#flower"/></g>
-        <g transform="translate(130 70) rotate(20) scale(.72)"><use href="#flower"/></g>
-        <g transform="translate(260 200) rotate(-30) scale(.55)"><use href="#flower"/></g>
-        <g transform="translate(330 50) rotate(10) scale(.5)"><use href="#flower"/></g>
-        <g transform="translate(190 150) rotate(-8) scale(.78)"><use href="#flower"/></g>
-        <g transform="translate(70 300) rotate(35) scale(.48)"><use href="#flower"/></g>
-        <g transform="translate(240 100) rotate(-40) scale(.42)"><use href="#flower"/></g>
-      </g>
+  <!-- BALON (kiri & kanan berbeda) -->
+  <div class="balloons" aria-hidden="true">
+    <svg class="balloon balloon-left" id="balloonLeft" viewBox="0 0 220 520">
+      <path class="string" d="M110 260 Q90 380 120 500"/>
+      <ellipse class="balloon-body" cx="110" cy="140" rx="78" ry="100"/>
+      <path class="knot" d="M100 245 L120 245 L110 262 Z"/>
+      <ellipse class="shine" cx="80" cy="100" rx="14" ry="22"/>
     </svg>
 
-    <svg class="tree tree-right" id="treeRight" viewBox="0 0 420 620">
-      <path class="trunk" d="M410 640 Q350 510 320 400 Q300 310 245 215 Q210 160 165 110"/>
-      <path class="branch" d="M320 400 Q385 340 400 250 M290 320 Q225 300 165 230 M260 235 Q305 180 295 105 M235 175 Q175 150 120 75"/>
-      <g class="blooms">
-        <g transform="translate(400 250) rotate(25) scale(.58)"><use href="#flower"/></g>
-        <g transform="translate(295 105) rotate(-20) scale(.7)"><use href="#flower"/></g>
-        <g transform="translate(165 230) rotate(30) scale(.52)"><use href="#flower"/></g>
-        <g transform="translate(120 75) rotate(-12) scale(.46)"><use href="#flower"/></g>
-        <g transform="translate(245 215) rotate(12) scale(.75)"><use href="#flower"/></g>
-        <g transform="translate(350 330) rotate(-28) scale(.44)"><use href="#flower"/></g>
-        <g transform="translate(200 130) rotate(40) scale(.4)"><use href="#flower"/></g>
-      </g>
+    <svg class="balloon balloon-right" id="balloonRight" viewBox="0 0 220 520">
+      <path class="string" d="M110 260 Q130 380 100 500"/>
+      <ellipse class="balloon-body" cx="110" cy="150" rx="68" ry="88"/>
+      <path class="knot" d="M100 243 L120 243 L110 260 Z"/>
+      <ellipse class="shine" cx="82" cy="112" rx="12" ry="19"/>
     </svg>
   </div>
 
-  <svg class="defs" aria-hidden="true">
-    <symbol id="flower" viewBox="-50 -50 100 100">
-      <g class="petals">
-        <ellipse cy="-23" rx="13" ry="23"/>
-        <ellipse cy="-23" rx="13" ry="23" transform="rotate(72)"/>
-        <ellipse cy="-23" rx="13" ry="23" transform="rotate(144)"/>
-        <ellipse cy="-23" rx="13" ry="23" transform="rotate(216)"/>
-        <ellipse cy="-23" rx="13" ry="23" transform="rotate(288)"/>
-      </g>
-      <circle class="center" r="6"/>
-      <g class="stamens">
-        <circle cy="-9" r="1.8"/>
-        <circle cx="8" cy="-3" r="1.8"/>
-        <circle cx="5" cy="7" r="1.8"/>
-        <circle cx="-5" cy="7" r="1.8"/>
-        <circle cx="-8" cy="-3" r="1.8"/>
-      </g>
-    </symbol>
-  </svg>
+  <!-- KUE & LILIN -->
+  <div class="cake" id="cake" aria-label="Kue ulang tahun" tabindex="0">
+    <div class="candle"><span class="flame"></span></div>
+    <div class="cake-top"></div>
+    <div class="cake-body"></div>
+  </div>
 
   <div class="petals-falling" id="petals"></div>
-  <div class="heart" id="heart">❤</div>
+  <div class="heart" id="heart">💗</div>
 
   <button id="musicButton" class="music-button" type="button" aria-label="Putar musik">♫ Play music</button>
   <audio id="backgroundMusic" src="assets/teman-hidup.mp3" preload="none" loop></audio>
@@ -89,7 +63,7 @@
     <span>made with a little bit of magic</span>
     <button id="wishButton">Make a wish ✨</button>
   </footer>
-  <p class="wish" id="wish">May your days always bloom beautifully. 🌸</p>
+  <p class="wish" id="wish">Semoga panjang umur, sehat selalu, dan bahagia. 🌷</p>
 </main>
 <script src="script.js"></script>
 </body>
