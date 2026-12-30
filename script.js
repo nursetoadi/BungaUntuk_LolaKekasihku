@@ -7,10 +7,10 @@ const music = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
 const photoFrame = document.getElementById("photoFrame");
 const heart = document.getElementById("heart");
-const balloonLeft = document.getElementById("balloonLeft");
-const balloonRight = document.getElementById("balloonRight");
-const cake = document.getElementById("cake");
+const treeLeft = document.getElementById("treeLeft");
+const treeRight = document.getElementById("treeRight");
 
+/* 🎵 MUSIK */
 async function playMusic() {
   try {
     await music.play();
@@ -31,7 +31,8 @@ musicButton.addEventListener("click", async (e) => {
   }
 });
 
-function addFallingPetals(count = 34) {
+/* 🌸 KELOPAK JATUH */
+function addFallingPetals(count = 36) {
   for (let i = 0; i < count; i++) {
     const p = document.createElement("span");
     p.className = "falling";
@@ -46,6 +47,8 @@ function addFallingPetals(count = 34) {
     petalLayer.appendChild(p);
   }
 }
+
+/* ✨ BINTANG */
 function addStars(count = 55) {
   for (let i = 0; i < count; i++) {
     const s = document.createElement("i");
@@ -60,6 +63,7 @@ function addStars(count = 55) {
 addFallingPetals();
 addStars();
 
+/* 🌊 EFEK KLIK DI LATAR */
 function createRipple(x, y) {
   const r = document.createElement("span");
   r.className = "ripple";
@@ -68,7 +72,8 @@ function createRipple(x, y) {
   scene.appendChild(r);
   setTimeout(() => r.remove(), 900);
 }
-function createBurst(x, y, count = 8) {
+
+function createBurst(x, y, count = 7) {
   for (let i = 0; i < count; i++) {
     const p = document.createElement("span");
     p.className = "burst-petal";
@@ -85,7 +90,8 @@ function createBurst(x, y, count = 8) {
 }
 
 scene.addEventListener("click", (e) => {
-  if (e.target.closest("button, .photo-frame, .heart, .balloon, .cake")) return;
+  // abaikan klik di tombol/elemen khusus
+  if (e.target.closest("button, .photo-frame, .heart, .tree")) return;
   const rect = scene.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
@@ -93,54 +99,53 @@ scene.addEventListener("click", (e) => {
   createBurst(x, y, 8);
 });
 
+/* 🖼️ KLIK FOTO — zoom + percikan kelopak */
 photoFrame.addEventListener("click", (e) => {
   e.stopPropagation();
   photoFrame.classList.toggle("zoom");
-  const r = photoFrame.getBoundingClientRect();
-  createBurst(r.left + r.width / 2, r.top + r.height / 2, 14);
+  const rect = photoFrame.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  createBurst(cx, cy, 14);
   addFallingPetals(10);
 });
 
+/* ❤️ KLIK HATI — denyut + pecahan */
 heart.addEventListener("click", (e) => {
   e.stopPropagation();
   heart.classList.remove("burst");
   void heart.offsetWidth;
   heart.classList.add("burst");
-  const r = heart.getBoundingClientRect();
-  createBurst(r.left + r.width / 2, r.top + r.height / 2, 10);
+  const rect = heart.getBoundingClientRect();
+  createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
 });
 
-function popBalloon(balloon) {
-  balloon.classList.remove("pop");
-  void balloon.offsetWidth;
-  balloon.classList.add("pop");
-  const r = balloon.getBoundingClientRect();
-  createBurst(r.left + r.width / 2, r.top + r.height * 0.35, 12);
-  setTimeout(() => balloon.classList.remove("pop"), 550);
+/* 🌸 KLIK POHON — bunga bergoyang */
+function shakeTree(tree) {
+  tree.classList.remove("shake");
+  void tree.offsetWidth;
+  tree.classList.add("shake");
+  setTimeout(() => tree.classList.remove("shake"), 850);
 }
-[balloonLeft, balloonRight].forEach((b) => {
-  b.addEventListener("click", (e) => {
+[treeLeft, treeRight].forEach((tree) => {
+  tree.style.pointerEvents = "auto";
+  tree.addEventListener("click", (e) => {
     e.stopPropagation();
-    popBalloon(b);
+    shakeTree(tree);
+    const rect = tree.getBoundingClientRect();
+    createBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.3, 10);
+    addFallingPetals(8);
   });
 });
 
-cake.addEventListener("click", (e) => {
-  e.stopPropagation();
-  const r = cake.getBoundingClientRect();
-  createBurst(r.left + r.width / 2, r.top, 16);
-  addFallingPetals(12);
-  wish.classList.add("show");
-  setTimeout(() => wish.classList.remove("show"), 4000);
-});
-
+/* 💗 MAKE A WISH */
 wishButton.addEventListener("click", (e) => {
   e.stopPropagation();
   wish.classList.add("show");
   wishButton.textContent = "A wish for you 💗";
   addFallingPetals(16);
-  const r = wishButton.getBoundingClientRect();
-  createBurst(r.left + r.width / 2, r.top, 12);
+  const rect = wishButton.getBoundingClientRect();
+  createBurst(rect.left + rect.width / 2, rect.top, 12);
   if (music.paused) playMusic();
   setTimeout(() => wish.classList.remove("show"), 4500);
 });
